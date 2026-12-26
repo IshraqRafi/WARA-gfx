@@ -5,7 +5,6 @@ import { useAudio } from "@/hooks/useAudio";
 
 export default function Footer() {
     const [time, setTime] = useState("");
-    const [ping, setPing] = useState(12);
     const { isEnabled, toggleAudio, playClick } = useAudio();
 
     useEffect(() => {
@@ -23,14 +22,8 @@ export default function Footer() {
         const interval = setInterval(updateTime, 1000);
         updateTime();
 
-        // Simulate small ping fluctuation
-        const pingInterval = setInterval(() => {
-            setPing(10 + Math.floor(Math.random() * 5));
-        }, 2000);
-
         return () => {
             clearInterval(interval);
-            clearInterval(pingInterval);
         };
     }, []);
 
@@ -58,14 +51,12 @@ export default function Footer() {
 
                 {/* Right: Version & Copy - Horizontal on mobile now */}
                 <div className="flex flex-row items-center gap-2 md:gap-4 order-3 md:order-2 w-full md:w-auto justify-center">
-                    <span className="text-white/40 font-bold">v2.0.5</span>
-                    <span>&copy; 2024 WARA GFX</span>
+                    <span>&copy; 2026 WARA gfx</span>
                 </div>
 
                 {/* Right: Live Clock & Latency - Right aligned */}
                 <div className="flex items-center gap-2 md:gap-8 order-2 md:order-3">
                     <span suppressHydrationWarning>{time}</span>
-                    <span className="hidden md:inline">LATENCY: {ping}MS</span>
                 </div>
             </div>
         </footer>

@@ -10,9 +10,28 @@ const inter = Inter({
   weight: ["300", "400", "500", "600", "700"],
 });
 
+const title = "WARA gfx — Video & Content, Websites & Apps";
+const description =
+  "WARA gfx edits short-form clips, testimonials and YouTube packaging, and redesigns websites and fixes mobile UX and speed for US businesses.";
+
 export const metadata: Metadata = {
-  title: "WARA gfx",
-  description: "Media Agency",
+  metadataBase: new URL("https://wara-gfx.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "WARA gfx",
+    title,
+    description,
+    url: "https://wara-gfx.vercel.app",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Send, CheckCircle, Smartphone, MapPin } from "lucide-react";
+import { Mail, Send, CheckCircle, Smartphone, MapPin, ArrowRight } from "lucide-react";
+import { site, auditLinks, sampleLink, emailLink } from "@/content/site";
 import { motion, AnimatePresence } from "framer-motion";
 
 const ContactInput = ({ name, id, type = "text", required, onChange, label, isTextArea = false }: any) => {
@@ -38,7 +39,7 @@ const ContactInput = ({ name, id, type = "text", required, onChange, label, isTe
 };
 
 export default function Contact() {
-    const [formState, setFormState] = useState<'idle' | 'sending' | 'sent'>('idle');
+    const [formState, setFormState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -63,29 +64,54 @@ export default function Contact() {
                 new Promise(resolve => setTimeout(resolve, 2000))
             ]);
 
-            if (response.ok) {
+            const result = await response.json().catch(() => null);
+            // Only a real 2xx with no error counts as sent.
+            if (response.ok && result && !result.error) {
                 setFormState('sent');
             } else {
-                const err = await response.json();
-                console.error("Transmission failed:", err);
-                setFormState('idle');
-                alert("Transmission failed. Please try again.");
+                console.error("Send failed:", response.status, result);
+                setFormState('error');
             }
         } catch (error) {
             console.error(error);
-            setFormState('idle');
-            alert("Connection error.");
+            setFormState('error');
         }
     };
 
     const handleInputChange = () => {
-        if (formState === 'sent') {
+        if (formState === 'sent' || formState === 'error') {
             setFormState('idle');
         }
     };
 
     return (
         <section id="contact" className="w-full py-32 px-4 md:px-12 bg-black text-white relative z-10 overflow-hidden">
+            {/* Free 2-Minute Audit CTA */}
+            <div id="audit-cta" className="max-w-7xl mx-auto relative z-20 mb-24 md:mb-32 scroll-mt-28">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="rounded-3xl border border-white/15 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-7 md:p-12 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between"
+                >
+                    <div>
+                        <p className="font-mono text-[11px] uppercase tracking-widest text-cyan-400/80">Websites &amp; Apps · Free</p>
+                        <h2 className="mt-3 text-3xl md:text-6xl font-bold tracking-tighter text-white">Free 2-Minute <span className="text-white/40">Audit</span></h2>
+                        <p className="mt-3 max-w-xl text-sm md:text-lg text-white/60 leading-relaxed">
+                            Send your website URL by email or WhatsApp. We&apos;ll mark what costs you visitors on a phone.
+                        </p>
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                        <a href={auditLinks.email} className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm md:text-base font-bold text-black hover:bg-white/90 transition-colors">
+                            Email your URL <ArrowRight className="w-4 h-4" />
+                        </a>
+                        <a href={auditLinks.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm md:text-base font-medium text-white hover:border-white/50 transition-colors">
+                            WhatsApp your URL
+                        </a>
+                    </div>
+                </motion.div>
+            </div>
+
             {/* Background Wireframe/Grid */}
             <div className="absolute inset-0 pointer-events-none opacity-20">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#111_1px,transparent_1px),linear-gradient(to_bottom,#111_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]" />
@@ -102,18 +128,18 @@ export default function Contact() {
                             viewport={{ once: true }}
                             className="text-3xl md:text-7xl font-bold tracking-tighter mb-4 md:mb-6"
                         >
-                            INITIATE<br /><span className="text-white/40">UPLINK</span>
+                            Start a<br /><span className="text-white/40">project</span>
                         </motion.h2>
                         <p className="text-sm md:text-xl text-white/50 max-w-md mx-auto md:mx-0 leading-relaxed">
-                            Ready to transmit your vision? Establish a secure connection with our team.
+                            Tell us about your video or your website. We&apos;ll reply with a plan.
                         </p>
                     </div>
 
                     <div className="space-y-6">
                         {[
-                            { icon: Mail, label: "EMAIL ENCRYPTION", value: "waragfx@gmail.com", href: "https://mail.google.com/mail/?view=cm&fs=0&to=waragfx@gmail.com&su=Project%20Inquiry%20-%20[Your%20Name]&body=Name:%0A%0AAssets%20Link:%0A%0AMessage:%0A" },
-                            { icon: Smartphone, label: "SECURE LINE", value: "(+880) 1977 849 511", href: "https://wa.me/8801977849511" },
-                            { icon: MapPin, label: "BASE OF OPERATIONS", value: "Dhaka, Bangladesh", href: null }
+                            { icon: Mail, label: "EMAIL", value: site.email, href: emailLink },
+                            { icon: Smartphone, label: "WHATSAPP", value: site.whatsapp.display, href: site.whatsapp.href },
+                            { icon: MapPin, label: "BASE", value: "Dhaka, Bangladesh", href: null }
                         ].map((item, i) => {
                             const Component = item.href ? motion.a : motion.div;
                             return (
@@ -168,13 +194,13 @@ export default function Contact() {
                             <ContactInput
                                 name="assetsLink"
                                 onChange={handleInputChange}
-                                label="ASSETS LINK (DRIVE/DROPBOX)"
+                                label="WEBSITE OR FOOTAGE LINK"
                             />
                             <ContactInput
                                 name="message"
                                 required
                                 onChange={handleInputChange}
-                                label="MESSAGE PARAMETERS"
+                                label="MESSAGE"
                                 isTextArea
                             />
                         </div>
@@ -189,7 +215,7 @@ export default function Contact() {
                                         type="submit"
                                         className="w-full py-2 md:py-4 bg-white text-black font-bold text-[10px] md:text-lg tracking-widest hover:bg-white/90 transition-colors flex items-center justify-center gap-2 group"
                                     >
-                                        INITIALIZE UPLINK
+                                        SEND MESSAGE
                                         <Send className="w-2.5 h-2.5 md:w-4 md:h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                                     </motion.button>
                                 )}
@@ -201,7 +227,7 @@ export default function Contact() {
                                         exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
                                         className="w-full py-4 bg-white/10 text-white font-mono text-center tracking-widest border border-white/20"
                                     >
-                                        TRANSMITTING DATA...
+                                        SENDING...
                                         <div className="h-1 w-full bg-white/10 mt-2 overflow-hidden">
                                             <div className="h-full bg-white w-full animate-progress origin-left" />
                                         </div>
@@ -215,10 +241,26 @@ export default function Contact() {
                                         className="w-full py-4 bg-green-500/20 border border-green-500/50 text-green-400 font-bold tracking-widest text-center flex items-center justify-center gap-3"
                                     >
                                         <CheckCircle className="w-5 h-5" />
-                                        TRANSMISSION COMPLETE
+                                        MESSAGE SENT
+                                    </motion.div>
+                                )}
+
+                                {formState === 'error' && (
+                                    <motion.div
+                                        initial={{ opacity: 0, scale: 0.95 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        role="alert"
+                                        className="w-full py-4 px-4 bg-red-500/10 border border-red-500/40 text-red-300 text-sm md:text-base text-center rounded-lg"
+                                    >
+                                        Your message wasn&apos;t sent. Please try again, or email{" "}
+                                        <a href={emailLink} className="underline underline-offset-4">{site.email}</a> or message us on{" "}
+                                        <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">WhatsApp</a>.
                                     </motion.div>
                                 )}
                             </AnimatePresence>
+                            <p className="mt-4 text-center text-xs md:text-sm text-white/40">
+                                Video project? <a href={sampleLink} className="text-white/70 underline underline-offset-4 hover:text-white">Ask for a free 30-second sample.</a>
+                            </p>
                         </div>
                     </form>
                 </div>

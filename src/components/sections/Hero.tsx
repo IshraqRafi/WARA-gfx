@@ -1,54 +1,30 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Mail, Play } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Play } from "lucide-react";
 import Magnetic from "../ui/Magnetic";
+import { sampleLink } from "@/content/site";
 
-const CinematicText = ({ text, className, delay = 0 }: { text: string, className?: string, delay?: number }) => {
-    return (
-        <motion.span
-            className={`inline-block whitespace-pre-wrap ${className}`}
-            initial="hidden"
-            animate="visible"
-            variants={{
-                hidden: { opacity: 1 },
-                visible: {
-                    opacity: 1,
-                    transition: {
-                        staggerChildren: 0.03,
-                        delayChildren: delay,
-                    },
-                },
-            }}
-        >
-            {text.split("").map((char, index) => (
-                <motion.span
-                    key={index}
-                    variants={{
-                        hidden: { opacity: 0, y: 20, filter: "blur(10px)" },
-                        visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: "easeOut" } },
-                    }}
-                    className="inline-block"
-                >
-                    {char}
-                </motion.span>
-            ))}
-        </motion.span>
-    );
+const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
 };
 
-export default function Hero() {
-    const [contacted, setContacted] = useState(false);
+const jumps = [
+    { id: "work", label: "Video & Content" },
+    { id: "web", label: "Websites & Apps" },
+    { id: "audit", label: "Mobile Audit Checklist" },
+];
 
+export default function Hero() {
     return (
-        <section id="hero" className="relative flex flex-col items-center justify-start pt-12 md:pt-16 pb-24 md:pb-0 md:min-h-screen w-full px-4 text-center overflow-hidden">
+        <section id="hero" className="relative flex flex-col items-center justify-start pt-4 md:pt-2 pb-24 md:pb-16 w-full px-4 text-center overflow-hidden">
             {/* Animated Logo */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.5, ease: "easeOut" }}
-                className="relative w-full max-w-xl aspect-video mb-0 flex items-center justify-center pointer-events-none select-none"
+                className="relative w-full max-w-[15rem] sm:max-w-xs md:max-w-[17rem] lg:max-w-xs aspect-video mb-0 flex items-center justify-center pointer-events-none select-none"
             >
                 <video
                     autoPlay
@@ -65,146 +41,76 @@ export default function Hero() {
                 </video>
             </motion.div>
 
-            {/* Welcome Text — Cinematic Reveal */}
-            <div className="mb-2 mt-[60px] relative z-10 min-h-[40px] md:min-h-[80px]">
-                <CinematicText
-                    text="Welcome to WARA gfx"
-                    className="text-3xl md:text-6xl font-bold tracking-tighter text-white"
-                    delay={0.5}
-                />
-            </div>
+            {/* Two-pillar headline */}
+            <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.8 }}
+                className="relative z-10 mt-2 font-mono text-[11px] md:text-xs uppercase tracking-[0.3em] text-white/40"
+            >
+                WARA gfx · Dhaka
+            </motion.p>
+            <motion.h1
+                initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ delay: 0.5, duration: 0.9, ease: "easeOut" }}
+                className="relative z-10 mt-3 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-white leading-[1.02]"
+            >
+                Video &amp; Content.
+                <br />
+                <span className="text-white/50">Websites &amp; Apps.</span>
+            </motion.h1>
 
-            <div className="max-w-2xl mb-8 relative z-10 min-h-[20px] md:min-h-[30px]">
-                <CinematicText
-                    text="We turn your vision into cinematic reality."
-                    className="text-white/60 text-sm md:text-xl"
-                    delay={1.2}
-                />
-            </div>
+            <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.9, duration: 0.8 }}
+                className="relative z-10 mt-4 max-w-2xl text-sm md:text-xl text-white/60 leading-relaxed"
+            >
+                We edit short-form clips, testimonials and YouTube packaging, and we redesign websites and fix mobile UX and speed for US businesses.
+            </motion.p>
 
-            {/* CTA Button — Magnetic & Sonar */}
+            {/* CTAs */}
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 2, duration: 1 }}
-                className="flex flex-col items-center gap-4 relative z-20"
+                transition={{ delay: 1.2, duration: 0.8 }}
+                className="mt-6 flex flex-col items-center gap-4 relative z-20"
             >
-                <Magnetic>
-                    {/* Wrapper keeps sonar rings from affecting layout */}
-                    <div className="relative flex items-center justify-center">
-
-                        {/* Sonar Ring 1 — Horizontal only */}
-                        <motion.span
-                            aria-hidden
-                            animate={{ scaleX: [1, 1.25], scaleY: 1, opacity: [0.3, 0] }}
-                            transition={{
-                                duration: 3,
-                                repeat: Infinity,
-                                ease: "easeOut",
-                                repeatDelay: 2,
-                            }}
-                            style={{
-                                position: "absolute",
-                                inset: 0,
-                                borderRadius: "9999px",
-                                backgroundColor: "white",
-                                willChange: "transform, opacity",
-                                pointerEvents: "none",
-                            }}
-                        />
-
-                        {/* Sonar Ring 2 — Horizontal only */}
-                        <motion.span
-                            aria-hidden
-                            animate={{ scaleX: [1, 1.35], scaleY: 1, opacity: [0.15, 0] }}
-                            transition={{
-                                duration: 3.5,
-                                repeat: Infinity,
-                                ease: "easeOut",
-                                delay: 0.8,
-                                repeatDelay: 1.5,
-                            }}
-                            style={{
-                                position: "absolute",
-                                inset: 0,
-                                borderRadius: "9999px",
-                                backgroundColor: "white",
-                                willChange: "transform, opacity",
-                                pointerEvents: "none",
-                            }}
-                        />
-
-                        {/* Button */}
-                        <motion.button
-                            onClick={() => {
-                                const contactSection = document.getElementById('contact');
-                                if (contactSection) {
-                                    contactSection.scrollIntoView({ behavior: 'smooth' });
-                                    setTimeout(() => {
-                                        const nameInput = document.getElementById('contact-name-input');
-                                        if (nameInput) nameInput.focus();
-                                    }, 800); // Wait for scroll
-                                }
-                            }}
-                            onMouseEnter={() => setContacted(true)}
-                            onMouseLeave={() => setContacted(false)}
-                            whileTap={{ scale: 0.97 }}
-                            className="relative w-[200px] md:w-[240px] px-6 py-3 md:px-8 md:py-4 bg-white text-black font-bold rounded-full flex items-center justify-center gap-2 overflow-hidden cursor-pointer"
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                    <Magnetic>
+                        <button
+                            type="button"
+                            onClick={() => scrollTo("audit-cta")}
+                            className="relative px-7 py-3.5 md:px-8 md:py-4 bg-white text-black font-bold rounded-full flex items-center justify-center gap-2 cursor-pointer text-sm md:text-base hover:bg-white/90 transition-colors"
                         >
-                            {/* Shimmer sweep on hover */}
-                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/5 to-transparent -translate-x-full hover:translate-x-full transition-transform duration-700 rounded-full pointer-events-none" />
-
-                            {/* Animated label swap */}
-                            <AnimatePresence mode="wait" initial={false}>
-                                {!contacted ? (
-                                    <motion.span
-                                        key="sample"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="flex items-center gap-2 relative z-10 text-sm md:text-base"
-                                    >
-                                        Try a free sample
-                                        <ArrowRight className="w-4 h-4" />
-                                    </motion.span>
-                                ) : (
-                                    <motion.span
-                                        key="contact"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        transition={{ duration: 0.25 }}
-                                        className="flex items-center gap-2 relative z-10 text-sm md:text-base"
-                                    >
-                                        Click to contact
-                                        <Mail className="w-4 h-4" />
-                                    </motion.span>
-                                )}
-                            </AnimatePresence>
-                        </motion.button>
-                    </div>
-                </Magnetic>
-
-                <p className="text-[10px] md:text-xs text-white/30 max-w-xs text-center border-t border-white/5 pt-4">
-                    Click to get a <span className="text-white/60">free 30 second sample</span> video on your raw files completely for <span className="text-white/60 font-bold">FREE</span>
-                </p>
-            </motion.div>
-
-            {/* Scroll Indicator Micro-Interaction */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2.5, duration: 1 }}
-                className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none opacity-50"
-            >
-                <div className="w-[1px] h-12 bg-gradient-to-b from-transparent via-white/20 to-transparent relative overflow-hidden">
-                    <motion.div
-                        animate={{ top: ["-100%", "100%"] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "linear", repeatDelay: 1 }}
-                        className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-transparent via-white to-transparent"
-                    />
+                            Free 2-Minute Audit
+                            <ArrowRight className="w-4 h-4" />
+                        </button>
+                    </Magnetic>
+                    <a
+                        href={sampleLink}
+                        className="px-7 py-3.5 md:px-8 md:py-4 rounded-full border border-white/20 text-white font-medium flex items-center justify-center gap-2 text-sm md:text-base hover:border-white/50 transition-colors"
+                    >
+                        Free 30-Second Sample
+                    </a>
                 </div>
+
+                <nav aria-label="Jump to" className="flex flex-wrap justify-center gap-2">
+                    {jumps.map((j) => (
+                        <a
+                            key={j.id}
+                            href={`#${j.id}`}
+                            onClick={(e) => {
+                                e.preventDefault();
+                                scrollTo(j.id);
+                            }}
+                            className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-white/60 hover:text-white hover:border-white/30 transition-colors"
+                        >
+                            {j.label} ↓
+                        </a>
+                    ))}
+                </nav>
             </motion.div>
         </section>
     );

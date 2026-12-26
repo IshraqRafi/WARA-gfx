@@ -13,7 +13,7 @@ const founders = [
         socials: [
             { icon: Instagram, href: "https://www.instagram.com/walidislamm/" },
             { icon: Facebook, href: "https://www.facebook.com/walid.al.islamm" },
-            { icon: MessageCircle, href: "https://wa.me/8801977849511" },
+            { icon: MessageCircle, href: "https://wa.me/8801906068821" },
         ],
         image: "/founder_walid.jpg",
     },

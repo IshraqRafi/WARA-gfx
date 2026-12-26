@@ -5,11 +5,12 @@ import { motion } from "framer-motion";
 
 const sections = [
     { id: "hero", label: "WELCOME" },
-    { id: "projects", label: "WORK" },
-    { id: "reviews", label: "REVIEWS" },
+    { id: "services", label: "SERVICES" },
+    { id: "work", label: "WORK" },
+    { id: "web", label: "WEB & APPS" },
+    { id: "audit", label: "CHECKLIST" },
     { id: "founders", label: "CREATORS" },
-    { id: "stats", label: "STATS" },
-    { id: "contact", label: "UPLINK" }
+    { id: "contact", label: "CONTACT" }
 ];
 
 export default function ScrollRail() {

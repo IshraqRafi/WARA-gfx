@@ -1,19 +1,21 @@
 import MainLayout from "@/components/layout/MainLayout";
 import Hero from "@/components/sections/Hero";
-import Projects from "@/components/sections/Projects";
-import Reviews from "@/components/sections/Reviews";
+import Services from "@/components/sections/Services";
+import Work from "@/components/sections/Work";
+import Web from "@/components/sections/Web";
+import Audit from "@/components/sections/Audit";
 import Founders from "@/components/sections/Founders";
-import Stats from "@/components/sections/Stats";
 import Contact from "@/components/sections/Contact";
 
 export default function Home() {
   return (
     <MainLayout>
       <Hero />
-      <Projects />
-      <Reviews />
+      <Services />
+      <Work />
+      <Web />
+      <Audit />
       <Founders />
-      <Stats />
       <Contact />
     </MainLayout>
   );
