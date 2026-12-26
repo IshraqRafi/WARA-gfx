@@ -3,7 +3,7 @@
 export const site = {
   name: "WARA gfx",
   url: "https://wara-gfx.vercel.app",
-  email: "waragfx@gmail.com",
+  email: "abdullahishraqrafi@gmail.com",
   whatsapp: { display: "+880 1906 068 821", href: "https://wa.me/8801906068821" },
 };
 

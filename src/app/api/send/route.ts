@@ -37,7 +37,7 @@ export async function POST(request: Request) {
         const resend = new Resend(process.env.RESEND_API_KEY);
         const { data, error } = await resend.emails.send({
             from: 'WARA GFX Contact <onboarding@resend.dev>', // Default Resend testing domain
-            to: ['waragfx@gmail.com'],
+            to: ['abdullahishraqrafi@gmail.com'],
             subject: `New message from ${name}`,
             replyTo: email,
             html: `
