@@ -9,7 +9,7 @@ function ServiceCard({ s, no, index }: { s: Service; no: string; index: number }
         <motion.li
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ delay: index * 0.08, duration: 0.5 }}
             className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-7 hover:border-white/20 transition-colors"
         >

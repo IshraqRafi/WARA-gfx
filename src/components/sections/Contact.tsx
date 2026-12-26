@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Mail, Send, CheckCircle, Smartphone, MapPin, ArrowRight } from "lucide-react";
 import { site, auditLinks, sampleLink, emailLink } from "@/content/site";
 import { motion, AnimatePresence } from "framer-motion";
@@ -40,6 +40,21 @@ const ContactInput = ({ name, id, type = "text", required, onChange, label, isTe
 
 export default function Contact() {
     const [formState, setFormState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+    // Filled by the audit checklist's "Prefill contact form" button.
+    useEffect(() => {
+        const onPrefill = (e: Event) => {
+            const msg = (e as CustomEvent<{ message?: string }>).detail?.message;
+            if (typeof msg !== "string") return;
+            const ta = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+            if (!ta) return;
+            const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
+            setter?.call(ta, msg);
+            ta.dispatchEvent(new Event("input", { bubbles: true }));
+        };
+        window.addEventListener("wara:prefill-contact", onPrefill);
+        return () => window.removeEventListener("wara:prefill-contact", onPrefill);
+    }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -171,7 +186,7 @@ export default function Contact() {
                     <div className="absolute -top-4 -left-4 w-8 h-8 border-t-2 border-l-2 border-white/30" />
                     <div className="absolute -bottom-4 -right-4 w-8 h-8 border-b-2 border-r-2 border-white/30" />
 
-                    <form onSubmit={handleSubmit} className="relative p-8 md:p-12 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 overflow-hidden h-full flex flex-col justify-between">
+                    <form id="contact-form" onSubmit={handleSubmit} className="relative p-8 md:p-12 rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 overflow-hidden h-full flex flex-col justify-between">
 
                         {/* Scanline Texture */}
                         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay" />
@@ -198,6 +213,7 @@ export default function Contact() {
                             />
                             <ContactInput
                                 name="message"
+                                id="contact-message"
                                 required
                                 onChange={handleInputChange}
                                 label="MESSAGE"

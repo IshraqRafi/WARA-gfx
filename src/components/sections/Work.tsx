@@ -36,7 +36,7 @@ export default function Work() {
                                 key={c.name}
                                 initial={{ opacity: 0, y: 16 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: "-40px" }}
+                                viewport={{ once: true, amount: 0.15 }}
                                 transition={{ delay: i * 0.05, duration: 0.45 }}
                             >
                                 {c.href ? (
